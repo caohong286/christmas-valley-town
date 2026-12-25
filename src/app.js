@@ -77,7 +77,7 @@ function updateWalk(dt) {
   if(town.canWalk(x, visitor.z, visitor.x, visitor.z)) visitor.x=x;
   if(town.canWalk(visitor.x, z, visitor.x, visitor.z)) visitor.z=z;
   const lift = +keys.has("q") - +keys.has("e");
-  visitor.height = MathUtils.clamp(visitor.height + lift * 2.1 * dt, .62, 7.0);
+  visitor.height = MathUtils.clamp(visitor.height + lift * 6 * dt, .62, town.maxCameraHeight);
   if (visitor.velocity !== 0 || visitor.jump > 0) {
     visitor.jump += visitor.velocity * dt - 7 * dt * dt;
     visitor.velocity -= 14 * dt;
@@ -161,17 +161,19 @@ canvas.addEventListener("pointerup",(e)=>{
   pointer=null;
 });
 
-const captureGreetAt = 54;
-let lastTourGreeting = false;
+const tourGreetings = [
+  { start: 45.4, name: "santa" },
+  { start: 54, name: "CHAR_Person_11" },
+];
+let lastTourGreeting;
 function cinematic(time) {
-  const shot = tourCamera(town.camera,time);
-  if (time >= captureGreetAt && time < captureGreetAt + 2.8) {
-    if (!lastTourGreeting) {
-      const person = town.villagers.find((o) => o.root.name==="CHAR_Person_11");
-      if (person) sayHello(person, time);
-      lastTourGreeting = true;
-    }
-  } else lastTourGreeting = false;
+  const shot = tourCamera(town.camera, time);
+  const event = tourGreetings.find(({ start }) => time >= start && time < start + 2.8);
+  if (event && event !== lastTourGreeting) {
+    const person = town.people.find((person) => person.role === event.name || person.root.name === event.name);
+    if (person) sayHello(person, time);
+  }
+  lastTourGreeting = event;
   return shot;
 }
 function draw() { town.renderer.render(town.scene,town.camera); }

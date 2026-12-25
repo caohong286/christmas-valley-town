@@ -4,6 +4,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { animateSanta, makeSanta } from "./santa.js";
 import { trainDistanceAt } from "./train-motion.js";
 import { loadTownModel } from "./load-town-model.js";
+import { animateGarland, giveBulbsPathIndices } from "./garland.js";
 
 const clamp = THREE.MathUtils.clamp;
 const mix = THREE.MathUtils.lerp;
@@ -28,7 +29,7 @@ export async function loadTown(canvas, capture = false) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const [model, layout] = await Promise.all([
     loadTownModel(loader, "./town.glb?v=4"),
-    fetch("./town.json?v=4").then((r) => {
+    fetch("./town.json?v=6").then((r) => {
       if (!r.ok) throw new Error("场景数据暂时不可用");
       return r.json();
     }),
@@ -41,12 +42,16 @@ export async function loadTown(canvas, capture = false) {
     if (!item) throw new Error("缺少场景节点 " + name);
     return item;
   };
+  world.updateMatrixWorld(true);
   const materials = new Set();
   let treeStar;
   world.traverse((item) => {
     if (!item.isMesh) return;
     materials.add(item.material);
     if (item.material.name === "MAT_Tree_Star") treeStar = item;
+    if (item.material.name === "MAT_Tree_GarlandBulb" && layout.garlandBulbs?.length) {
+      giveBulbsPathIndices(item, layout.garlandBulbs);
+    }
   });
   for (const material of materials) {
     const name = material.name;
@@ -64,7 +69,7 @@ export async function loadTown(canvas, capture = false) {
     if (/Rail|Wheel|Metal|Ferris|Ornament/.test(name)) material.metalness *= .42;
     if (name.includes("Fairy")) material.emissiveIntensity *= .76;
     if (name.includes("Window")) material.emissiveIntensity *= 1.3;
-    if (name === "MAT_Tree_GarlandBulb") animateGarland(material, treeTime);
+    if (name === "MAT_Tree_GarlandBulb" && layout.garlandBulbs?.length) animateGarland(material, treeTime);
     if (name === "MAT_Tree_Star") material.emissiveIntensity *= 2.35;
   }
 
@@ -256,31 +261,9 @@ export async function loadTown(canvas, capture = false) {
     camera.updateProjectionMatrix();
   }
   return { renderer, scene, camera, villagers, people, simulate, pick, greeting, height, canWalk, resize,
-    whistleAt: layout.crossing - 10,
+    whistleAt: layout.crossing - 10, maxCameraHeight: (layout.treeHeight ?? 18) * 2.1,
     get crossing() { return crossing; }, get trainDistance() { return locomotiveDistance; },
     get stationStopped() { return locomotiveDistance === stationStop; } };
-}
-
-function animateGarland(material, time) {
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.garlandTime = time;
-    shader.vertexShader = "varying vec3 garlandWorld;\n" + shader.vertexShader.replace(
-      "#include <project_vertex>",
-      "garlandWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#include <project_vertex>"
-    );
-    shader.fragmentShader = "varying vec3 garlandWorld; uniform float garlandTime;\n" +
-      shader.fragmentShader.replace("#include <emissivemap_fragment>", `
-        #include <emissivemap_fragment>
-        float along = garlandWorld.y * .69 + atan(garlandWorld.z, garlandWorld.x) * .31831;
-        float hue = fract(floor(along * 5.0) * .4);
-        vec3 palette = clamp(abs(mod(hue * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
-        palette = mix(vec3(.09), palette, .96);
-        float pulse = pow(.5 + .5 * cos(along * 6.2831853 - garlandTime * 3.85), 3.0);
-        diffuseColor.rgb = palette * .58;
-        totalEmissiveRadiance = palette * (1.35 + pulse * 4.5);
-      `);
-  };
-  material.customProgramCacheKey = () => "town-garland-flow";
 }
 
 function makeTreeStarlight(scene, glow, star) {
