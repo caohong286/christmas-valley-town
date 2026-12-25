@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="town-visits-endpoint" content="https://christmas-valley-town.steeplapel64.chatgpt.site/api/visits">
+  <meta name="town-range-loading" content="">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102035">
   <meta name="description" content="在圣诞小镇步行赏雪。等小火车穿过道口，看看摩天轮，和小镇居民打个招呼。">
@@ -24,6 +25,7 @@
       </div>
       <p class="loading" id="loading" role="status">正在加载 3D 小镇…</p>
       <a class="fallback" href="gallery.html">查看静态图集</a>
+      <a class="fallback" href="audio-credits.html">录音来源</a>
     </section>
     <section id="hud" class="hud" aria-label="小镇游览控制" hidden>
       <div class="top-actions">
@@ -58,8 +60,8 @@
       <div class="greeting" id="greeting" role="status" hidden>Merry Christmas!</div>
     </section>
   </main>
-  <audio id="soundtrack" src="jingle-bells.mp3" loop preload="none"></audio>
-  <script type="module" src="town-app.js?v=4"></script>
+  <audio id="soundtrack" src="jingle-bells-vocal.mp3" loop preload="none"></audio>
+  <script type="module" src="town-app.js?v=5"></script>
 </body>
 </html>
 
