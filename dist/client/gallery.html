@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101724">
+  <meta name="description" content="从雪夜广场、山谷铁路到冰湖，切换视角探索圣诞小镇的第四轮静态模型。">
+  <meta property="og:title" content="圣诞小镇 · 山谷小站">
+  <meta property="og:description" content="一座雪山之间的微缩小镇。">
+  <meta property="og:type" content="website">
+  <title>圣诞小镇 · 山谷小站</title>
+  <link rel="icon" href="images/town-small.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="masthead layout">
+    <a class="wordmark" href="#main"><span aria-hidden="true">✦</span> 圣诞小镇</a>
+    <a class="nav-link" href="#views">场景导览</a>
+  </header>
+  <main id="main">
+    <section class="hero layout" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">雪夜里的<br>山谷小站</h1>
+        <p>山谷里亮起了灯。杉树下是暖窗木屋和一座小站。铁路一头通往山口，一头越过石拱桥，冰湖就在站台对面。</p>
+        <a class="primary" href="#views">走进小镇</a>
+      </div>
+      <figure class="hero-art">
+        <img src="images/town-view.webp" data-fallback="images/town-small.webp" width="900" height="900" fetchpriority="high" alt="月牙和雪峰之下，点亮的圣诞树立在木屋、摩天轮、小火车和冰湖之间">
+      </figure>
+    </section>
+    <section class="views" id="views" aria-labelledby="views-title">
+      <div class="layout">
+        <div class="section-heading">
+          <h2 id="views-title">场景导览</h2>
+          <p>选择视角，看看小镇的另一面。</p>
+        </div>
+        <div class="stops" id="view-controls" aria-label="场景视角">
+          <a class="stop" href="images/town-view.webp" aria-current="true" data-title="雪夜广场" data-alt="主树、摩天轮、雪屋和冰湖组成的正面全景" data-note="树顶的星星照着广场，摩天轮在左侧林边，站台和冰湖横在画面前方。"><img src="images/town-small.webp" alt="" width="480" height="480" loading="lazy"><span>雪夜广场</span></a>
+          <a class="stop" href="images/arrival-view.webp" data-title="山口进站" data-alt="从高处俯瞰火车沿右侧弯道进站，铁路线从左下角出谷" data-note="从右后方的山口顺着弯道看过来，列车正靠近小站。铁路在站台另一端转向谷外。"><img src="images/arrival-small.webp" alt="" width="320" height="200" loading="lazy"><span>山口进站</span></a>
+          <a class="stop" href="images/station-view.webp" data-title="站台停靠" data-alt="蒸汽机车和亮着暖灯的客厢停在木屋站房前" data-note="墨绿的蒸汽机车停在站房前，四节客厢沿站台排开。过了道口就能走向湖边。"><img src="images/station-small.webp" alt="" width="320" height="200" loading="lazy"><span>站台停靠</span></a>
+          <a class="stop" href="images/bridge-view.webp" data-title="石桥出谷" data-alt="列车位于冰雪山谷里的石拱桥上，桥下留出溪沟" data-note="主线从道岔向左转，跨过溪沟上的石拱桥，再驶向出谷洞门。"><img src="images/bridge-small.webp" alt="" width="320" height="200" loading="lazy"><span>石桥出谷</span></a>
+          <a class="stop" href="images/lake-view.webp" data-title="冰湖小径" data-alt="道口旁通往冰湖岸边的踩实雪径" data-note="道口南侧的雪径绕过岩石，通到冰湖岸边。灯火沿湖分布。"><img src="images/lake-small.webp" alt="" width="320" height="200" loading="lazy"><span>冰湖小径</span></a>
+          <a class="stop" href="images/overhead-view.webp" data-title="小镇俯瞰" data-alt="俯视圣诞树、木屋、铁路和冰湖的位置关系" data-note="从正上方能看清小镇的布局。木屋围着广场，铁路从树南侧经过，把站房和湖岸连在一起。"><img src="images/overhead-small.webp" alt="" width="320" height="320" loading="lazy"><span>小镇俯瞰</span></a>
+        </div>
+        <figure class="viewer">
+          <img id="scene-image" src="images/town-view.webp" data-fallback="images/town-small.webp" width="900" height="900" loading="lazy" alt="主树、摩天轮、雪屋和冰湖组成的正面全景">
+          <figcaption class="view-description">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="scene-title">雪夜广场</h3>
+              <p id="scene-note">树顶的星星照着广场，摩天轮在左侧林边，站台和冰湖横在画面前方。</p>
+            </div>
+            <a class="expand" id="expand-image" href="images/town-view.webp">查看大图</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="layout footer">
+    <span>圣诞小镇 · 山谷小站</span>
+    <span>第四轮 · 静态建模预览</span>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <h2 id="lightbox-title">场景大图</h2>
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    </div>
+    <img id="lightbox-image" alt="">
+  </dialog>
+</body>
+</html>

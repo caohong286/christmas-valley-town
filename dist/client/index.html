@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102035">
+  <meta name="description" content="在圣诞小镇步行赏雪。等小火车穿过道口，看看摩天轮，和小镇居民打个招呼。">
+  <title>圣诞小镇 · 山谷小站 3D</title>
+  <link rel="icon" href="images/town-small.webp" type="image/webp">
+  <link rel="stylesheet" href="town.css?v=4">
+</head>
+<body>
+  <main class="viewport">
+    <canvas id="world" tabindex="0" aria-label="可游览的圣诞小镇 3D 场景"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="brand"><span aria-hidden="true">✦</span> 山谷小站</header>
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">雪夜里的<br>圣诞小镇</h1>
+      <p>沿着灯火走到广场，等小火车过桥，再去冰湖边跟居民打个招呼。</p>
+      <div class="choose">
+        <button type="button" id="enter" class="primary" disabled>进入小镇</button>
+        <button type="button" id="tour" disabled>自动导览</button>
+      </div>
+      <p class="loading" id="loading" role="status">正在加载 3D 小镇…</p>
+      <a class="fallback" href="gallery.html">查看静态图集</a>
+    </section>
+    <section id="hud" class="hud" aria-label="小镇游览控制" hidden>
+      <div class="top-actions">
+        <button id="sound" type="button" aria-pressed="false" title="Jingle Bells">开启音乐</button>
+        <button id="tour-toggle" type="button">自动导览</button>
+      </div>
+      <div class="places" aria-label="前往景点">
+        <button type="button" data-place="square">圣诞树</button>
+        <button type="button" data-place="station">小站</button>
+        <button type="button" data-place="lake">冰湖</button>
+        <button type="button" data-place="wheel">摩天轮</button>
+      </div>
+      <div class="rail-status" id="crossing"><i aria-hidden="true"></i><span id="rail-state" role="status">道口通行</span></div>
+      <p id="visit-status" class="visit-status" role="status">正在读取游览次数</p>
+      <p id="station-status" class="station-status" hidden>列车停靠中</p>
+      <div id="controls" class="controls">
+        <p class="key-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <kbd>Q</kbd><kbd>E</kbd> 升降 <kbd>空格</kbd> 跳跃 <span>拖动转向 · 点击人物互动</span></p>
+        <div class="touch-pad" aria-label="移动">
+          <button type="button" data-key="w" aria-label="前进">↑</button>
+          <button type="button" data-key="a" aria-label="左移">←</button>
+          <button type="button" data-key="s" aria-label="后退">↓</button>
+          <button type="button" data-key="d" aria-label="右移">→</button>
+        </div>
+        <div class="touch-actions" aria-label="升降和跳跃">
+          <button type="button" data-key="q" aria-label="升高镜头">升高</button>
+          <button type="button" data-key="e" aria-label="降低镜头">降低</button>
+          <button type="button" id="jump">跳跃</button>
+        </div>
+        <p class="hello-hint" id="hello-hint" hidden>点击居民打招呼</p>
+      </div>
+      <p class="chapter" id="chapter"></p>
+      <div class="greeting" id="greeting" role="status" hidden>Merry Christmas!</div>
+    </section>
+  </main>
+  <audio id="soundtrack" src="jingle-bells.mp3" loop preload="none"></audio>
+  <script type="module" src="town-app.js?v=4"></script>
+</body>
+</html>
+

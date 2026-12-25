@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 Inter,"Microsoft YaHei","PingFang SC",sans-serif;--ink:#f8f2e6;--gold:#ffd39b;--glass:#132134d9}
+body{margin:0;color:var(--ink);background:#12213a}
+[hidden]{display:none!important}
+.viewport{position:relative;height:100dvh;min-height:380px;overflow:hidden;background:#12213a url("images/town-view.webp") center 47% / cover}
+#world,.shade{position:absolute;inset:0;width:100%;height:100%}
+#world{display:block;touch-action:none;outline:none}
+.shade{background:linear-gradient(90deg,#091324ec 0%,#101a2aac 27%,transparent 70%);pointer-events:none}
+.viewport:has(.intro[hidden]) .shade{background:linear-gradient(#0d182699,transparent 18%,transparent 76%,#0a1323a1)}
+.brand{position:absolute;left:clamp(1.2rem,4.4vw,4.5rem);top:clamp(1.2rem,3.4vh,2.6rem);letter-spacing:.12em;font-weight:700;text-shadow:0 1px 12px #080d19;pointer-events:none}
+.brand span{color:var(--gold);margin-right:.45rem}
+.intro{position:absolute;left:clamp(1.3rem,7vw,8rem);top:50%;width:min(88%,34rem);transform:translateY(-44%)}
+h1{margin:0;font:600 clamp(3.45rem,8.3vw,8rem)/.99 "Instrument Serif","Songti SC","SimSun",serif;letter-spacing:.015em}
+.intro p{color:#d1dce6;font-size:clamp(1rem,1.5vw,1.2rem);max-width:20rem;margin:1.3rem 0 1.65rem;text-shadow:0 2px 12px #050d18}
+.choose,.top-actions,.places{display:flex;gap:.58rem;flex-wrap:wrap}
+button{padding:.55rem .85rem;min-height:44px;border:1px solid #b9c9de60;border-radius:.62rem;background:var(--glass);color:var(--ink);font:600 .95rem/1.3 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 23px #040a1650}
+button:disabled{opacity:.52;cursor:progress}
+button:not(:disabled):hover{border-color:var(--gold);background:#324359}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.primary{background:var(--gold);color:#252133;border-color:transparent}
+button.primary:not(:disabled):hover{background:#ffe4b4}
+.intro .loading{margin:.85rem 0 .3rem;font-size:.88rem}
+a.fallback{display:inline-block;color:#e0d0b8;margin-top:.9rem;font-size:.85rem;text-underline-offset:.22em}
+.hud{position:absolute;inset:0;pointer-events:none}
+.hud button{pointer-events:auto}
+.top-actions{position:absolute;top:clamp(.7rem,2.6vh,2rem);right:clamp(.8rem,3vw,3rem)}
+.places{position:absolute;left:clamp(.8rem,3vw,3rem);bottom:clamp(.7rem,2.7vh,2rem)}
+.rail-status{position:absolute;right:clamp(.8rem,3vw,3rem);bottom:clamp(.8rem,2.8vh,2.1rem);border:1px solid #b9c9de45;border-radius:2rem;padding:.48rem .8rem;background:var(--glass);font-size:.83rem}
+.rail-status i{display:inline-block;width:.52rem;height:.52rem;margin-right:.48rem;border-radius:50%;background:#b3eed1}
+.rail-status.warning i{background:#ff9277}
+.visit-status,.station-status{position:absolute;margin:0;border:1px solid #b9c9de45;border-radius:.62rem;background:var(--glass);padding:.43rem .68rem;font-size:.81rem}
+.visit-status{top:calc(clamp(.7rem,2.6vh,2rem) + 3.1rem);right:clamp(.8rem,3vw,3rem)}
+.station-status{bottom:clamp(3.2rem,7.5vh,6rem);right:clamp(.8rem,3vw,3rem);color:var(--gold)}
+.key-help,.hello-hint{position:absolute;left:clamp(.8rem,3vw,3rem);bottom:clamp(3.8rem,10vh,6rem);margin:0;background:var(--glass);border-radius:.48rem;padding:.4rem .58rem;font-size:.82rem}
+.key-help span{margin-left:.4rem;color:#c5d2dd}
+.hello-hint{bottom:18%;left:50%;transform:translateX(-50%)}
+kbd{display:inline-block;margin-right:.18rem;border:1px solid #d2deeb70;border-radius:.22rem;min-width:1.3rem;padding:.03rem .16rem;text-align:center;color:var(--gold)}
+.chapter,.greeting{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);margin:0;padding:.42rem .8rem;border-radius:.6rem;color:var(--gold);font-size:clamp(1.1rem,4vw,2.1rem);text-shadow:0 2px 18px #080e18;white-space:nowrap}
+.chapter:empty{display:none}
+.greeting{bottom:29%;background:#17273be8;border:1px solid #d5ac73}
+.touch-pad,.touch-actions{display:none}
+.capture .brand,.capture .shade,.capture .intro,.capture .hud{display:none!important}
+@media(pointer:coarse){
+  .key-help{display:none}
+  .touch-pad{display:grid;grid-template-columns:repeat(3,44px);gap:.27rem;position:absolute;left:.8rem;bottom:4.65rem}
+  .touch-pad button{padding:0;touch-action:none}
+  .touch-pad button:first-child{grid-column:2}
+  .touch-pad button:nth-child(2){grid-column:1}
+  .touch-actions{display:flex;flex-direction:column;gap:.28rem;position:absolute;right:.8rem;bottom:6.8rem}
+  .touch-actions button{touch-action:none}
+}
+@media(max-width:600px){
+  .brand{font-size:.89rem;left:.8rem;top:.8rem}
+  .intro{top:52%;transform:translateY(-40%)}
+  .top-actions button,.places button{font-size:.78rem;padding:.42rem .53rem;min-height:38px}
+  .rail-status{bottom:4rem;right:.65rem;font-size:.76rem}
+  .station-status{bottom:6.2rem;right:.65rem;font-size:.76rem}
+  .key-help{max-width:calc(100% - 1.6rem);bottom:6.5rem}
+}
+
