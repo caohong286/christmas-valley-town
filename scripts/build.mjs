@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 await mkdir("dist/server", { recursive: true });
@@ -24,3 +24,12 @@ const wrangler = {
 };
 await writeFile("dist/server/wrangler.json", JSON.stringify(wrangler, null, 2) + "\n");
 
+
+const hostingMetadata = await readFile(".openai/hosting.json").catch((error) => {
+  if (error.code !== "ENOENT") throw error;
+});
+if (hostingMetadata) {
+  await mkdir("dist/.openai", { recursive: true });
+  await writeFile("dist/.openai/hosting.json", hostingMetadata);
+  await cp("drizzle", "dist/.openai/drizzle", { recursive: true });
+}

@@ -21,3 +21,7 @@ npm start
 - 男声由 Jimbo Wales 录制，公有领域。[来源](https://commons.wikimedia.org/wiki/File:En-US-Merry_Christmas_and_a_Happy_New_Year!.ogg)
 - 女声由 Lingua Libre 的 Flame, not lame 录制，CC0 1.0。[来源](https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-merry_Christmas.wav)
 - 圣诞老人由 Bollenator 配音，CC0 1.0。[来源](https://freesound.org/people/Bollenator/sounds/325180/)
+
+## 背景音乐
+
+《Jingle Bells》采用 Team APG 的公开真人合唱录音，截取演唱部分并调整速度和响度。作词作曲为 James Lord Pierpont，录制者为 Sean Kief，资料由 DVIDS 提供。[录音来源](https://www.dvidshub.net/video/908672/apgs-holiday-message-2023)

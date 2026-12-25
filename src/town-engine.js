@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { animateSanta, makeSanta } from "./santa.js";
 import { trainDistanceAt } from "./train-motion.js";
+import { loadTownModel } from "./load-town-model.js";
 
 const clamp = THREE.MathUtils.clamp;
 const mix = THREE.MathUtils.lerp;
@@ -26,7 +27,7 @@ export async function loadTown(canvas, capture = false) {
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const [model, layout] = await Promise.all([
-    loader.loadAsync("./town.glb?v=4"),
+    loadTownModel(loader, "./town.glb?v=4"),
     fetch("./town.json?v=4").then((r) => {
       if (!r.ok) throw new Error("场景数据暂时不可用");
       return r.json();
