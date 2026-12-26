@@ -8,7 +8,7 @@ const shots = [
   { end: 60, from: [5.4, 2.7, 12.8], to: [4.45, 1.68, 10.85], lookFrom: [1.6, 1.05, 9.8], lookTo: [3.2, .95, 9.6], title: "小站见闻" },
   { end: 80, from: [-14, 3.6, -1], to: [-15, 5.6, -7], lookFrom: [-10, 4.5, -10.3], lookTo: [-10, 4.3, -10.3], title: "灯下的摩天轮" },
   { end: 100, from: [11.7, 3.8, 22], to: [8.7, 2.35, 16.2], lookFrom: [3.5, .45, 17.8], lookTo: [9, .8, 11.5], title: "冰湖边的雪径" },
-  { end: 120, from: [-17, 13, 24.4], to: [-12.8, 37.5, 27.9], lookFrom: [-5, 7, 4], lookTo: [0, 5, 0], title: "Merry Christmas" },
+  { end: 120, from: [-17, 13, 24.4], to: [-12.8, 37.5, 27.9], lookFrom: [-5, 7, 4], lookTo: [0, 5, 0], title: "俯瞰雪夜山谷" },
 ];
 
 const from = new Vector3(), to = new Vector3(), aim = new Vector3(), endAim = new Vector3();

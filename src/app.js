@@ -8,7 +8,6 @@ const $ = (id) => document.getElementById(id);
 const canvas = $("world");
 const capture = new URLSearchParams(location.search).has("capture");
 const intro = $("intro"), entering = $("enter"), guided = $("tour");
-const music = $("soundtrack");
 const trackButton = $("sound");
 const keys = new Set();
 const positions = {
@@ -20,7 +19,7 @@ const positions = {
 };
 const visitor = { ...positions.spawn, pitch: -.04, eye: 1.58, height: 1.58, jump: 0, velocity: 0 };
 const walking = new Vector3();
-let town, mode = "intro", simTime = 0, tourTime = 0, lastFrame = 0, greetEnd = 0;
+let town, mode = "intro", simTime = 0, tourTime = 0, lastFrame = 0;
 let soundEnabled = false, pointer, selected;
 let previousTrainDistance;
 
@@ -30,18 +29,9 @@ const isTyping = (e) => e.target instanceof HTMLInputElement || e.target instanc
 
 function setSound(on) {
   soundEnabled = on;
-  if (on) {
-    music.volume = .46;
-    music.play().catch(() => {
-      soundEnabled = false;
-      trackButton.textContent = "开启音乐";
-      trackButton.setAttribute("aria-pressed", "false");
-    });
-  } else {
-    music.pause();
-    stopGreeting();
-  }
-  trackButton.textContent = on ? "关闭音乐" : "开启音乐";
+  if (on) enableWhistle();
+  else stopGreeting();
+  trackButton.textContent = on ? "关闭声音" : "开启声音";
   trackButton.setAttribute("aria-pressed", String(on));
 }
 function showMode(next) {
@@ -56,8 +46,6 @@ function showMode(next) {
   $("tour-toggle").textContent = next === "tour" ? "自由游览" : "自动导览";
   if (next === "tour") {
     tourTime = simTime = 0;
-    greetEnd = 0;
-    $("greeting").hidden = true;
   }
   if (next === "walk") canvas.focus({ preventScroll:true });
 }
@@ -96,16 +84,14 @@ function updateWalk(dt) {
 }
 function sayHello(person, now) {
   town.greeting(person, now);
-  greetEnd = now + 2.85;
-  $("greeting").hidden = false;
   if (!capture && soundEnabled) speakGreeting(person.role);
 }
 
 function jump() {
   if (visitor.jump === 0 && visitor.velocity === 0) visitor.velocity = 4.8;
 }
-entering.addEventListener("click",()=>{ enableWhistle(); showMode("walk"); setSound(true); });
-guided.addEventListener("click",()=>{ enableWhistle(); showMode("tour"); setSound(true); });
+entering.addEventListener("click",()=>{ showMode("walk"); setSound(true); });
+guided.addEventListener("click",()=>{ showMode("tour"); setSound(true); });
 trackButton.addEventListener("click",()=>setSound(!soundEnabled));
 $("tour-toggle").addEventListener("click",()=>showMode(mode==="tour"?"walk":"tour"));
 for (const button of document.querySelectorAll("[data-place]")) {
@@ -203,11 +189,10 @@ function frame(now) {
     if (selected) $("hello-hint").textContent = selected.role === "santa" ? "点击圣诞老人看跳舞" : "点击居民打招呼";
     $("chapter").textContent="";
   }
-  if(simTime>greetEnd) $("greeting").hidden=true;
   town.simulate(simTime, mode==="tour" ? 7 : 61);
   $("station-status").hidden = !town.stationStopped;
   const distance = town.trainDistance;
-  if (mode !== "intro" && previousTrainDistance < town.whistleAt &&
+  if (soundEnabled && mode !== "intro" && previousTrainDistance < town.whistleAt &&
       distance >= town.whistleAt && distance - previousTrainDistance < 2) whistleTwice();
   previousTrainDistance = distance;
   if(town.crossing!==lastCrossing) {

@@ -7,7 +7,7 @@
   <meta name="description" content="在圣诞小镇步行赏雪。等小火车穿过道口，看看摩天轮，和小镇居民打个招呼。">
   <title>圣诞小镇 · 山谷小站 3D</title>
   <link rel="icon" href="images/town-small.webp" type="image/webp">
-  <link rel="stylesheet" href="town.css?v=4">
+  <link rel="stylesheet" href="town.css?v=7">
 </head>
 <body>
   <main class="viewport">
@@ -27,7 +27,7 @@
     </section>
     <section id="hud" class="hud" aria-label="小镇游览控制" hidden>
       <div class="top-actions">
-        <button id="sound" type="button" aria-pressed="false" title="Jingle Bells">开启音乐</button>
+        <button id="sound" type="button" aria-pressed="false" title="问候和汽笛">开启声音</button>
         <button id="tour-toggle" type="button">自动导览</button>
       </div>
       <div class="places" aria-label="前往景点">
@@ -55,11 +55,9 @@
         <p class="hello-hint" id="hello-hint" hidden>点击居民打招呼</p>
       </div>
       <p class="chapter" id="chapter"></p>
-      <div class="greeting" id="greeting" role="status" hidden>Merry Christmas!</div>
     </section>
   </main>
-  <audio id="soundtrack" src="jingle-bells-vocal.mp3" loop preload="none"></audio>
-  <script type="module" src="town-app.js?v=6"></script>
+  <script type="module" src="town-app.js?v=7"></script>
 </body>
 </html>
 

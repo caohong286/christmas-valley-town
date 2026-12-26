@@ -11,7 +11,7 @@ export async function loadGreetings() {
       .filter((role) => files.includes(role))
       .map((role) => [role, new Audio(`voices/${role}.mp3`)]));
     for (const clip of greetings.values()) clip.preload = "auto";
-  } catch { /* The caption is also available when audio is unavailable. */ }
+  } catch { /* Animated greetings still work when audio is unavailable. */ }
 }
 
 export function stopGreeting() {
