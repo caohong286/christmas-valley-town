@@ -35,9 +35,8 @@ a.fallback{display:inline-block;color:#e0d0b8;margin-top:.9rem;font-size:.85rem;
 .key-help span{margin-left:.4rem;color:#c5d2dd}
 .hello-hint{bottom:18%;left:50%;transform:translateX(-50%)}
 kbd{display:inline-block;margin-right:.18rem;border:1px solid #d2deeb70;border-radius:.22rem;min-width:1.3rem;padding:.03rem .16rem;text-align:center;color:var(--gold)}
-.chapter,.greeting{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);margin:0;padding:.42rem .8rem;border-radius:.6rem;color:var(--gold);font-size:clamp(1.1rem,4vw,2.1rem);text-shadow:0 2px 18px #080e18;white-space:nowrap}
+.chapter{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);margin:0;padding:.42rem .8rem;border-radius:.6rem;color:var(--gold);font-size:clamp(1.1rem,4vw,2.1rem);text-shadow:0 2px 18px #080e18;white-space:nowrap}
 .chapter:empty{display:none}
-.greeting{bottom:29%;background:#17273be8;border:1px solid #d5ac73}
 .touch-pad,.touch-actions{display:none}
 .capture .brand,.capture .shade,.capture .intro,.capture .hud{display:none!important}
 @media(pointer:coarse){
