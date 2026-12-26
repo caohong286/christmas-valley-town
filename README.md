@@ -38,7 +38,7 @@
 | 树灯 | [garland.js](src/garland.js) 将压缩模型中位置重合的顶点和相邻三角面归为独立灯珠，再与 Blender 导出的 792 个中心及其顺序匹配。同一灯珠的所有三角面使用一个沿串序号。GPU 用序号与时间推进色相和发光强度，色带从一颗灯珠流向相邻灯珠。树顶星光由发光材质和叠加光晕渲染。 |
 | 列车与道口 | [train-motion.js](src/train-motion.js) 按线路里程计算巡航、减速、停站 5 秒和发车。引擎按前后轴间距采样路线确定各车辆朝向，轮组角度取行进距离除以轮半径，侧连杆跟随两个曲柄销。车头抵达前落杆，尾车清空后抬杆。 |
 | 摩天轮与人物 | [town-engine.js](src/town-engine.js) 驱动轮体，吊厢施加反向旋转保持竖直。点击使用射线检测，人物转向访客时触发招手或圣诞老人舞步。 |
-| 两分钟导览 | [tour.js](src/tour.js) 定义构图、时间和镜头过渡。制作工作区的 `scripts/render_town_tour.mjs` 启动本地网页并逐帧调用 `window.townCapture.draw(time)`，用 Chromium WebGL 渲染 720 × 1280、24 fps、120 秒画面。FFmpeg 编码带有英文歌词字幕的 H.264 画面。当前导览视频无音轨。 |
+| 两分钟导览 | [tour.js](src/tour.js) 定义构图、时间和镜头过渡。制作工作区的 `scripts/render_town_tour.mjs` 启动本地网页并逐帧调用 `window.townCapture.draw(time)`，用 Chromium WebGL 渲染 720 × 1280、24 fps、120 秒画面。FFmpeg 编码 H.264 画面并混合同一段儿歌录音，英语歌词按录音时间显示。 |
 
 ## 本地运行与部署
 
@@ -58,4 +58,6 @@ npm start
 
 ## 录音来源
 
-- 男声由 Jimbo Wales 录制，女声来自 Lingua Libre 的 Flame, not lame，圣诞老人由 Bollenator 配音。儿童角色用动作问候。网页的声音开关控制人物问候和列车汽笛。[网页音频来源](https://christmas-valley-town.steeplapel64.chatgpt.site/audio-credits.html)
+- 背景音乐使用项目提供的《Jingle Bells》英文儿歌录音。进入游览后循环播放。
+
+- 男声由 Jimbo Wales 录制，女声来自 Lingua Libre 的 Flame, not lame，圣诞老人由 Bollenator 配音。儿童角色用动作问候。网页的声音开关控制背景音乐、人物问候和列车汽笛。[网页音频来源](https://christmas-valley-town.steeplapel64.chatgpt.site/audio-credits.html)

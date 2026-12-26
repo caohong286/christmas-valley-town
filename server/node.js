@@ -30,6 +30,7 @@ const contentTypes = {
   ".json": "application/json",
   ".glb": "model/gltf-binary",
   ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
   ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
 };

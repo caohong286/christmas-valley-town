@@ -9,6 +9,7 @@ const canvas = $("world");
 const capture = new URLSearchParams(location.search).has("capture");
 const intro = $("intro"), entering = $("enter"), guided = $("tour");
 const trackButton = $("sound");
+const music = $("soundtrack");
 const keys = new Set();
 const positions = {
   spawn: { x: 12.9, z: 7.5, yaw: .88 },
@@ -29,8 +30,14 @@ const isTyping = (e) => e.target instanceof HTMLInputElement || e.target instanc
 
 function setSound(on) {
   soundEnabled = on;
-  if (on) enableWhistle();
-  else stopGreeting();
+  if (on) {
+    enableWhistle();
+    music.volume = .62;
+    music.play().catch(() => {});
+  } else {
+    music.pause();
+    stopGreeting();
+  }
   trackButton.textContent = on ? "关闭声音" : "开启声音";
   trackButton.setAttribute("aria-pressed", String(on));
 }
